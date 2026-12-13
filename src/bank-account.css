@@ -1,0 +1,12 @@
+.error-box { background:#feeceb; color:#9b2c24; padding:11px 14px; border-radius:8px; }
+.bank-summary { display:grid; grid-template-columns:auto 1fr 1fr auto; align-items:center; gap:24px; }
+.bank-summary h2 { margin:4px 0; }
+.bank-summary p { margin:5px 0 0; }
+.bank-icon { width:54px; height:54px; border-radius:14px; display:grid; place-items:center; background:#dcf5e9; color:#176543; font-size:25px; font-weight:800; }
+.account-label { display:block; font-size:11px; letter-spacing:1.2px; color:#788680; font-weight:800; margin-bottom:5px; }
+.status-check { display:flex !important; grid-template-columns:auto 1fr !important; align-items:center; align-self:end; padding:10px 0; }
+.status-check input { width:18px; height:18px; }
+.client-form textarea { padding:10px; border:1px solid #ced8d4; border-radius:7px; font:inherit; resize:vertical; }
+.form-actions { display:flex; justify-content:flex-end; gap:10px; }
+.security-note { font-size:13px; margin-top:16px; padding-left:4px; }
+@media (max-width:550px) { .bank-summary { grid-template-columns:auto 1fr; } .bank-summary .badge { grid-column:2; } }

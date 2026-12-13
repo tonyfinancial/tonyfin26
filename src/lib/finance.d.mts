@@ -1,0 +1,11 @@
+export type Installment={number:number;due:string;amount:number;principal:number;interest:number}
+export type Loan={id:string;client_id:string;vehicle_id:string|null;principal:number;annual_rate:number;term_months:number;start_date:string;status:string;down_payment?:number;payment_frequency?:string;terms_version?:number;repayment_schedule?:Installment[];clients?:{full_name:string};vehicles?:{make:string;model:string;year?:number|null}|null}
+export type Paid={id?:string;financing_id?:string;amount:number;paid_at:string;method?:string;reference?:string|null;payment_status?:string}
+export const money:Intl.NumberFormat
+export function today():string
+export function cents(value:number):number
+export function settled(payment:Paid):boolean
+export function dueDate(start:string,frequency:string,index:number):string
+export function makeSchedule(principal:number,rate:number,months:number,frequency:string,start:string):Installment[]
+export function scheduleFor(loan:Loan):Installment[]
+export function account(loan:Loan,payments:Paid[],asOf?:string):{rows:(Installment&{paid:number;pending:number})[];total:number;paid:number;balance:number;overdue:number;daysLate:number;next?:Installment&{paid:number;pending:number}}

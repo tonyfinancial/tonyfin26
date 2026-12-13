@@ -1,0 +1,10 @@
+import {useCallback,useEffect,useState} from 'react'
+import {supabase} from '../lib/supabase'
+type Monitor={enabled:boolean;status:string;started_at:string|null;missing_today:boolean}
+const labels:Record<string,string>={never:'Todavía no hay una revisión registrada.',running:'La revisión está en curso.',no_overdue:'La revisión terminó y no encontró atrasos.',sent:'El proveedor aceptó el aviso de atraso.',already_claimed:'Ya hubo un intento hoy; revisa su resultado anterior.',unknown:'No se pudo confirmar el envío; requiere revisión.',error:'La revisión tuvo un error y requiere atención.'}
+export default function NoticeStatus(){
+ const [data,setData]=useState<Monitor|null>(null),[error,setError]=useState(''),[loading,setLoading]=useState(true)
+ const load=useCallback(async()=>{setLoading(true);setError('');try{if(!supabase)throw Error();const result=await supabase.rpc('tf_notice_monitor');if(result.error||!result.data||typeof result.data.enabled!=='boolean'||typeof result.data.status!=='string')throw Error();setData(result.data as Monitor)}catch{setData(null);setError('No se pudo comprobar el estado automático.')}finally{setLoading(false)}},[])
+ useEffect(()=>{void load()},[load])
+ return <section className="panel"><h2>Estado de avisos automáticos</h2><p>Revisión programada a las 8:00 a. m., hora de Texas. Los avisos son solo para el administrador.</p>{loading?<p role="status">Consultando estado…</p>:error?<p role="alert">{error}</p>:data&&<><p><strong>Programación: {data.enabled?'activa':'no activa'}</strong></p>{data.missing_today&&data.enabled&&<p role="alert">No se ha confirmado la revisión programada de hoy. Revisa la configuración.</p>}<p role="status">{labels[data.status]??'Estado desconocido; requiere revisión.'}</p>{data.started_at&&<p>Última revisión registrada: {new Intl.DateTimeFormat('es-US',{timeZone:'America/Chicago',dateStyle:'medium',timeStyle:'short'}).format(new Date(data.started_at))} (hora de Texas).</p>}</>}<button className="secondary" disabled={loading} onClick={()=>void load()}>Actualizar estado</button></section>
+}

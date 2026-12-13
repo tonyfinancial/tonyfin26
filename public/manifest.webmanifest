@@ -1,13 +1,22 @@
 {
   "name": "Tony Financial",
   "short_name": "Tony Financial",
-  "description": "Administración de clientes, vehículos, financiamientos y pagos.",
+  "description": "Consulta tu financiamiento, pagos y comprobantes con Tony Financial.",
   "lang": "es",
-  "start_url": "/",
+  "start_url": "/portal",
+  "scope": "/",
+  "id": "/portal",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#f5f7f9",
   "theme_color": "#10241f",
+  "shortcuts": [
+    { "name": "Mi financiamiento", "short_name": "Financiamiento", "url": "/portal", "icons": [{ "src": "/icon-verde-192.png", "sizes": "192x192" }] },
+    { "name": "Enviar comprobante", "short_name": "Comprobante", "url": "/portal", "icons": [{ "src": "/icon-verde-192.png", "sizes": "192x192" }] }
+  ],
   "icons": [
-    { "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+    { "src": "/icon-verde-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-verde-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
   ]
 }
